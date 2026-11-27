@@ -1,0 +1,146 @@
+/**
+ * Поле выбора пункта выдачи Ozon.
+ *
+ * Размеры и цвета берутся из темы: блок не должен выглядеть чужим на странице оформления.
+ * Если тема не задала свои переменные, работают значения ниже.
+ */
+
+.woo-ozon-pvz {
+	margin: 0 0 1.5em;
+}
+
+.woo-ozon-pvz[hidden] {
+	display: none !important;
+}
+
+.woo-ozon-pvz h3 {
+	margin: 0 0 0.5em;
+	font-size: 1em;
+	font-weight: 600;
+}
+
+.woo-ozon-pvz__list {
+	display: grid;
+	gap: 6px;
+	max-height: 260px;
+	overflow-y: auto;
+	margin-top: 8px;
+	padding: 2px;
+}
+
+.woo-ozon-pvz__item {
+	display: block;
+	width: 100%;
+	padding: 8px 12px;
+	border: 1px solid var(--c-border, #e2e8f0);
+	border-radius: var(--r-md, 6px);
+	/* Фон и цвет берём у темы: на тёмной теме белая карточка давала светлый текст на белом. */
+	background: var(--c-surface, #fff);
+	color: var(--c-text, #1a202c);
+	text-align: left;
+	cursor: pointer;
+	font: inherit;
+	line-height: 1.4;
+}
+
+.woo-ozon-pvz__item:hover {
+	border-color: var(--c-accent, #cbd5e1);
+	background: var(--c-surface-2, #f1f5f9);
+}
+
+.woo-ozon-pvz__item.is-selected {
+	border-color: var(--c-accent, #0b6f8f);
+	box-shadow: inset 0 0 0 1px var(--c-accent, #0b6f8f);
+}
+
+.woo-ozon-pvz__item:focus-visible {
+	outline: 2px solid var(--c-accent, #0b6f8f);
+	outline-offset: 2px;
+}
+
+.woo-ozon-pvz__name {
+	display: block;
+	font-weight: 600;
+	font-size: 0.9em;
+}
+
+.woo-ozon-pvz__address {
+	display: block;
+	color: var(--c-text-muted, #64748b);
+	font-size: 0.85em;
+}
+
+.woo-ozon-pvz__empty {
+	margin: 6px 0;
+	color: var(--c-text-muted, #64748b);
+	font-size: 0.9em;
+}
+
+.woo-ozon-quote {
+	margin: 8px 0 0;
+	color: var(--c-text-muted, #64748b);
+	font-size: 0.9em;
+}
+
+.woo-ozon-quote:empty {
+	display: none;
+}
+
+/* Карта пунктов выдачи. */
+.woo-ozon-map {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+}
+
+.woo-ozon-map[hidden] { display: none; }
+
+.woo-ozon-map__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 10px 16px;
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.woo-ozon-map__close {
+	border: 0;
+	background: transparent;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 6px;
+}
+
+.woo-ozon-map__canvas {
+	flex: 1 1 auto;
+	width: 100%;
+	height: 70vh;
+	min-height: 420px;
+}
+
+@media (min-width: 900px) {
+	.woo-ozon-map { inset: 5vh 8vw; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.35); overflow: hidden; }
+}
+
+/* Блок выбора пункта живёт прямо в строке тарифа, как у СДЭК. */
+.woo-ozon-pvz { margin: 6px 0 2px 24px; }
+.woo-ozon-pvz__chosen { margin: 6px 0 0; font-size: 13px; line-height: 1.4; }
+.woo-ozon-quote { margin: 4px 0 0; font-size: 12px; line-height: 1.4; opacity: .85; }
+
+/* Отказ Ozon по номеру телефона: покупателю надо сразу увидеть, в чём дело. */
+.woo-ozon-quote--error {
+	display: block;
+	margin: 8px 0;
+	padding: 10px 12px;
+	border-left: 4px solid #c0392b;
+	background: #fdecea;
+	color: #8b1d13;
+	font-weight: 600;
+	line-height: 1.45;
+	border-radius: 3px;
+}
