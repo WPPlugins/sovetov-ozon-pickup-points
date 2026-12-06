@@ -170,6 +170,8 @@ class Woo_Ozon_Order {
 				}
 
 				echo '</p>';
+
+
 			}
 
 			if ( '' !== $status ) {
@@ -296,8 +298,9 @@ class Woo_Ozon_Order {
 		$phone    = self::normalize_phone( (string) $order->get_billing_phone() );
 		$weight   = self::order_weight_g( $order, (int) $settings['default_weight_g'] );
 
-		// Места из карточки заказа: одна заявка, по посылке на место.
-		$places = function_exists( 'club3d_places_get' ) ? club3d_places_get( $order->get_id() ) : array();
+		// Места считает сам плагин: коробки из настроек, габариты из товаров.
+		// Сайт может подменить раскладку фильтром `woo_ozon_places`.
+		$places = Woo_Ozon_Places::places_for_order( $order );
 
 		if ( empty( $places ) ) {
 			$places = array(
@@ -529,4 +532,5 @@ class Woo_Ozon_Order {
 			);
 		}
 	}
+
 }
